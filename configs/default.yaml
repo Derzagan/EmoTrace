@@ -1,0 +1,29 @@
+# EmoTrace: настройки по умолчанию.
+# Пути указываются относительно корня проекта.
+
+detector:
+  backend: yunet            # yunet (готовая, OpenCV) | yolo (наша YOLO26, после обучения)
+  yunet_model: weights/face_detection_yunet_2023mar.onnx
+  yolo_model: weights/yolo26n-face.pt
+  score_threshold: 0.5      # лица с опущенной головой YuNet часто оценивает в 0.5–0.6
+  min_face_size: 32         # лица меньше этого (px) пропускаем: эмоцию по ним не определить
+
+tracker:
+  iou_threshold: 0.3        # минимальное перекрытие, чтобы считать лицо тем же треком
+  max_missed: 15            # сколько кадров трек живёт без детекции
+  min_hits: 3               # трек показываем только после N подтверждений
+
+recognizer:
+  model: weights/face_recognition_sface_2021dec.onnx
+  gallery: data/gallery.npz
+  threshold: 0.363          # косинусная близость SFace; ниже — Unknown
+  every_n_frames: 5         # эмбеддинг считаем не на каждом кадре
+
+emotion:
+  model: weights/enet_b0_8_best_afew.onnx   # готовая HSEmotion; после обучения — weights/emotion_custom.onnx
+  every_n_frames: 2
+  ema_alpha: 0.3            # сглаживание вероятностей по треку (0..1, больше — резче)
+
+video:
+  process_every_n_frames: 1 # 2 = обрабатывать каждый второй кадр (быстрее на CPU)
+  max_width: 960            # кадр уменьшается до этой ширины перед обработкой

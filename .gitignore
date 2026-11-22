@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.idea/
+
+# веса и данные не кладём в git — они скачиваются / обучаются
+weights/*
+!weights/.gitkeep
+data/*
+!data/.gitkeep
+outputs/*
+!outputs/.gitkeep
+runs/
+*.mp4
+*.webm
+*.avi
+
+# ключи
+kaggle.json
+.env
+
+# local Claude settings
+.claude/

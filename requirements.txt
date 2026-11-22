@@ -1,0 +1,14 @@
+# Запуск EmoTrace (CPU)
+numpy
+opencv-python>=4.8
+onnxruntime
+pandas
+plotly
+pyyaml
+streamlit>=1.40
+tqdm
+imageio-ffmpeg   # перекодирует видео с разметкой в H.264, чтобы оно играло в браузере
+
+# Только для своего детектора YOLO26 (detector.backend: yolo) и обучения
+ultralytics>=8.4
+onnx             # экспорт обученной модели эмоций в ONNX
