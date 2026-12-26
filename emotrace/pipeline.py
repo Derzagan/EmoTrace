@@ -31,7 +31,12 @@ class EmoTrace:
         self.detector = build_detector(c["detector"], resolve)
         self.recognizer = FaceRecognizer(resolve(c["recognizer"]["model"]))
         self.gallery = Gallery(resolve(c["recognizer"]["gallery"]))
-        self.emotion = EmotionClassifier(resolve(c["emotion"]["model"]))
+        emotion_model = resolve(c["emotion"]["model"])
+        fallback = c["emotion"].get("fallback_model")
+        if not emotion_model.exists() and fallback:
+            print(f"[EmoTrace] нет {emotion_model.name}, используется {Path(fallback).name}")
+            emotion_model = resolve(fallback)
+        self.emotion = EmotionClassifier(emotion_model)
         self.reset()
 
     # ---------- состояние для нового видео ----------

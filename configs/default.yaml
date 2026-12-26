@@ -20,7 +20,8 @@ recognizer:
   every_n_frames: 5         # эмбеддинг считаем не на каждом кадре
 
 emotion:
-  model: weights/enet_b0_8_best_afew.onnx   # готовая HSEmotion; после обучения — weights/emotion_custom.onnx
+  model: weights/emotion_custom.onnx            # наша EfficientNet-B0 (scripts/train_emotion.py)
+  fallback_model: weights/enet_b0_8_best_afew.onnx  # готовая HSEmotion, если нашей модели нет
   every_n_frames: 2
   ema_alpha: 0.3            # сглаживание вероятностей по треку (0..1, больше — резче)
 

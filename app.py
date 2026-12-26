@@ -138,7 +138,7 @@ with tab_about:
 | Детекция | `{c['detector']['backend']}` |
 | Трекинг | IoU-трекер, max_missed={c['tracker']['max_missed']} |
 | Распознавание | SFace, порог {c['recognizer']['threshold']} |
-| Эмоции | `{Path(c['emotion']['model']).name}`, классы: {', '.join(LABELS_RU.get(x, x) for x in app.emotion.labels)} |
+| Эмоции | `{app.emotion.name}`, классы: {', '.join(LABELS_RU.get(x, x) for x in app.emotion.labels)} |
 
 **Ограничения.** Модель определяет *выражение лица*, а не реальное чувство человека.
 Точность падает на маленьких лицах, в профиль и при плохом свете.

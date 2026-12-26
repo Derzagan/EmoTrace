@@ -1,7 +1,7 @@
 """Классификация эмоции по кропу лица (ONNX Runtime, CPU).
 
 Модель описывается JSON-файлом рядом с .onnx (тот же путь, расширение .json):
-    {"labels": [...], "input_size": 224, "mean": [...], "std": [...], "color": "rgb"}
+    {"labels": [...], "input_size": 224, "mean": [...], "std": [...], "color": "rgb" | "gray"}
 scripts/train_emotion.py создаёт такой файл сам. Для готовой HSEmotion
 метаданные встроены ниже.
 """
@@ -48,7 +48,8 @@ class EmotionClassifier:
         self.size = int(meta["input_size"])
         self.mean = np.array(meta["mean"], dtype=np.float32)
         self.std = np.array(meta["std"], dtype=np.float32)
-        self.rgb = meta.get("color", "rgb") == "rgb"
+        self.color = meta.get("color", "rgb")
+        self.name = model_path.name
         self.session = ort.InferenceSession(str(model_path), providers=["CPUExecutionProvider"])
         self.input_name = self.session.get_inputs()[0].name
 
@@ -66,7 +67,9 @@ class EmotionClassifier:
         if img.size == 0:
             return np.full(len(self.labels), 1 / len(self.labels), dtype=np.float32)
         img = cv2.resize(img, (self.size, self.size))
-        if self.rgb:
+        if self.color == "gray":  # модель обучена на серых лицах (FER2013), 3 одинаковых канала
+            img = cv2.cvtColor(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+        elif self.color == "rgb":
             img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
         x = (img.astype(np.float32) / 255.0 - self.mean) / self.std
         x = x.transpose(2, 0, 1)[None]

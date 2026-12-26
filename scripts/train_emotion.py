@@ -191,7 +191,7 @@ def main():
     torch.onnx.export(model, torch.randn(1, 3, args.size, args.size), onnx_path,
                       input_names=["input"], output_names=["logits"], dynamic_axes={"input": {0: "batch"}},
                       opset_version=17, dynamo=False)
-    meta = {"labels": labels, "input_size": args.size, "mean": MEAN, "std": STD, "color": "rgb",
+    meta = {"labels": labels, "input_size": args.size, "mean": MEAN, "std": STD, "color": "gray",
             "backbone": args.backbone, "test_accuracy": test["accuracy"], "test_macro_f1": test["macro_f1"]}
     onnx_path.with_suffix(".json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print("сохранено:", onnx_path)
